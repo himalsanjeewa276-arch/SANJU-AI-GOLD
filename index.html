@@ -3,56 +3,46 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SANJU AI GOLD V2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SANJU AI GOLD V3</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#07130f;color:white;
- font-family:Arial,sans-serif;padding:15px
-}
+body{margin:0;background:#07130f;color:white;
+font-family:Arial;padding:14px}
 header{text-align:center;padding:15px}
 h1{color:#f5c542;margin:5px}
-.sub{color:#9aab9f;font-size:12px}
-.card{
- background:#14251e;border:1px solid #294335;
- border-radius:14px;padding:16px;margin:13px 0
-}
-.price{font-size:27px;color:#f5c542;font-weight:bold}
+.card{background:#14251e;border:1px solid #31503e;
+border-radius:14px;padding:16px;margin:13px 0}
 .row{display:flex;justify-content:space-between;
- gap:10px;align-items:center}
-button{
- border:0;border-radius:9px;padding:12px;
- font-weight:bold;cursor:pointer
-}
-button.active{background:#e9bd42;color:#111}
-button.normal{background:#294335;color:white}
-.green{color:#18d68a}
+align-items:center;gap:8px;margin:12px 0}
+.gold{color:#f5c542}
+.green{color:#00d68a}
 .red{color:#ff6262}
-.chart{width:100%;height:440px;border:0;
- border-radius:10px;background:#0d1d16}
-.small{font-size:12px;color:#9aab9f}
-footer{text-align:center;color:#8a9a90;
- font-size:12px;padding:20px}
+.small{font-size:12px;color:#9aafa1}
+button{padding:12px 20px;border:0;border-radius:8px;
+background:#294335;color:white;font-weight:bold}
+button.active{background:#f5c542;color:#111}
+.chart{width:100%;height:450px;border:0}
+.zone{padding:13px;border-radius:9px;margin:9px 0}
+.bull{background:#123c2b;border:1px solid #00a86b}
+.bear{background:#401e22;border:1px solid #d64b55}
 </style>
 </head>
 <body>
 
 <header>
 <h1>🥇 SANJU AI GOLD</h1>
-<div class="sub">SMART XAUUSD SCALPING V2</div>
+<div class="small">SMART GOLD ANALYSIS V3</div>
+<p class="gold">XAUUSD | M1 + M5</p>
 </header>
 
 <div class="card">
 <div class="row">
 <strong>GOLD MARKET</strong>
-<span class="green">● CHART</span>
+<span class="green">CHART</span>
 </div>
-<p class="price">XAUUSD</p>
-<div class="small">
-Market: Gold / USD<br>
-Data source: TradingView chart
-</div>
+<h2 class="gold">XAUUSD</h2>
+<p class="small">TradingView OANDA market feed</p>
 </div>
 
 <div class="card">
@@ -60,49 +50,71 @@ Data source: TradingView chart
 <strong>TIMEFRAME</strong>
 <div>
 <button id="m1" class="active"
-onclick="changeTF('1')">M1</button>
-<button id="m5" class="normal"
-onclick="changeTF('5')">M5</button>
+onclick="setTF(1)">M1</button>
+<button id="m5"
+onclick="setTF(5)">M5</button>
 </div>
 </div>
 </div>
 
 <div class="card">
 <strong>LIVE GOLD CHART</strong>
-<p class="small">TradingView market chart</p>
-<iframe id="chart" class="chart"
-src="https://s.tradingview.com/widgetembed/?frameElementId=tvchart&symbol=OANDA%3AXAUUSD&interval=1&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=07130f&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=RSI%40tv-basicstudies"
+<iframe id="tv" class="chart"
+src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=1&theme=dark&style=1&hide_side_toolbar=1&allow_symbol_change=true&studies=RSI%40tv-basicstudies%3BMAExp%40tv-basicstudies"
 allowtransparency="true" scrolling="no">
 </iframe>
 </div>
 
 <div class="card">
-<strong>TECHNICAL ANALYSIS</strong>
+<h3 class="gold">📊 TECHNICAL ANALYSIS</h3>
 <div class="row">
-<span>RSI (14)</span>
+<span>RSI 14</span>
+<span>TradingView Indicator</span>
+</div>
+<div class="row">
+<span>EMA 20</span>
 <span>Chart Indicator</span>
 </div>
 <div class="row">
-<span>EMA 20 / 50</span>
-<span>Chart Analysis</span>
+<span>EMA 50</span>
+<span>Chart Indicator</span>
 </div>
-<div class="row">
-<span>Trend</span>
-<span>Awaiting analysis</span>
-</div>
+<p class="small">
+RSI and EMA values are displayed on the chart.
+Automatic confirmation is not connected yet.
+</p>
 </div>
 
 <div class="card">
-<h3>📊 SIGNAL DASHBOARD</h3>
+<h3 class="gold">⚡ FAIR VALUE GAP</h3>
+<div class="zone bull">
+<strong class="green">🟢 BULLISH FVG</strong>
+<p class="small">Waiting for candle data connection</p>
+</div>
+<div class="zone bear">
+<strong class="red">🔴 BEARISH FVG</strong>
+<p class="small">Waiting for candle data connection</p>
+</div>
 <p class="small">
-Automated signal engine is not connected yet.
+FVG zones are not yet calculated or plotted.
+They require a separate candle data feed.
 </p>
+</div>
+
+<div class="card">
+<h3 class="gold">🎯 SMART SIGNAL DASHBOARD</h3>
 <div class="row">
 <span>BUY / SELL</span>
 <strong>WAIT</strong>
 </div>
 <div class="row">
-<span>Entry</span><span>--</span>
+<span>M1 Confirmation</span><span>--</span>
+</div>
+<div class="row">
+<span>M5 Confirmation</span><span>--</span>
+</div>
+<div class="row">
+<span>Entry Price</span><span>--</span>
 </div>
 <div class="row">
 <span>Stop Loss</span><span>--</span>
@@ -110,31 +122,33 @@ Automated signal engine is not connected yet.
 <div class="row">
 <span>Take Profit</span><span>--</span>
 </div>
-</div>
-
-<div class="card">
-<strong>RISK MANAGEMENT</strong>
-<p>Always use Stop Loss.</p>
 <p class="small">
-No automatic trades are executed.
-This dashboard is for analysis only.
+No verified trading signals yet.
+No automatic trading.
 </p>
 </div>
 
-<footer>
-SANJU AI GOLD V2<br>
-Created for XAUUSD Traders
+<div class="card">
+<h3 class="gold">🛡 RISK MANAGEMENT</h3>
+<p>Always use Stop Loss.</p>
+<p class="small">Protect your trading capital.
+Never trade without confirmation.</p>
+</div>
+
+<footer class="small" style="text-align:center;padding:20px">
+SANJU AI GOLD V3<br>
+Built for XAUUSD
 </footer>
 
 <script>
-function changeTF(tf){
- document.getElementById('chart').src=
- 'https://s.tradingview.com/widgetembed/?frameElementId=tvchart&symbol=OANDA%3AXAUUSD&interval='+tf+
- '&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=07130f&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=RSI%40tv-basicstudies';
- document.getElementById('m1').className=
- tf==='1'?'active':'normal';
- document.getElementById('m5').className=
- tf==='5'?'active':'normal';
+function setTF(tf){
+document.getElementById('tv').src=
+'https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval='+
+tf+'&theme=dark&style=1&hide_side_toolbar=1&allow_symbol_change=true&studies=RSI%40tv-basicstudies%3BMAExp%40tv-basicstudies';
+document.getElementById('m1').className=
+tf===1?'active':'';
+document.getElementById('m5').className=
+tf===5?'active':'';
 }
 </script>
 </body>
