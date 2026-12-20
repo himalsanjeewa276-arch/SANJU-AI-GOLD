@@ -3,56 +3,139 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SANJU AI GOLD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANJU AI GOLD V2</title>
 <style>
-body {
-  background: #07130f;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07130f;color:white;
+ font-family:Arial,sans-serif;padding:15px
 }
-h1 { color: gold; }
-.card {
-  background: #14251e;
-  padding: 20px;
-  margin: 15px auto;
-  border-radius: 15px;
-  max-width: 400px;
+header{text-align:center;padding:15px}
+h1{color:#f5c542;margin:5px}
+.sub{color:#9aab9f;font-size:12px}
+.card{
+ background:#14251e;border:1px solid #294335;
+ border-radius:14px;padding:16px;margin:13px 0
 }
-.price { font-size: 28px; color: gold; }
-button {
-  padding: 14px 25px;
-  margin: 8px;
-  border: 0;
-  border-radius: 10px;
-  font-weight: bold;
+.price{font-size:27px;color:#f5c542;font-weight:bold}
+.row{display:flex;justify-content:space-between;
+ gap:10px;align-items:center}
+button{
+ border:0;border-radius:9px;padding:12px;
+ font-weight:bold;cursor:pointer
 }
-.buy { background: #00bd75; color: white; }
-.sell { background: #e04444; color: white; }
+button.active{background:#e9bd42;color:#111}
+button.normal{background:#294335;color:white}
+.green{color:#18d68a}
+.red{color:#ff6262}
+.chart{width:100%;height:440px;border:0;
+ border-radius:10px;background:#0d1d16}
+.small{font-size:12px;color:#9aab9f}
+footer{text-align:center;color:#8a9a90;
+ font-size:12px;padding:20px}
 </style>
 </head>
 <body>
+
+<header>
 <h1>🥇 SANJU AI GOLD</h1>
-<p>XAUUSD SMART SCALPING</p>
+<div class="sub">SMART XAUUSD SCALPING V2</div>
+</header>
 
 <div class="card">
-<h2>GOLD MARKET</h2>
-<div class="price">XAUUSD</div>
-<p>Market price: Not connected</p>
-<p>Timeframes: M1 / M5</p>
+<div class="row">
+<strong>GOLD MARKET</strong>
+<span class="green">● CHART</span>
+</div>
+<p class="price">XAUUSD</p>
+<div class="small">
+Market: Gold / USD<br>
+Data source: TradingView chart
+</div>
 </div>
 
 <div class="card">
-<h2>TRADING SIGNALS</h2>
-<button class="buy" onclick="alert('Market data not connected. No BUY signal.')">BUY</button>
-<button class="sell" onclick="alert('Market data not connected. No SELL signal.')">SELL</button>
-<p>Entry: --</p>
-<p>Stop Loss: --</p>
-<p>Take Profit: --</p>
+<div class="row">
+<strong>TIMEFRAME</strong>
+<div>
+<button id="m1" class="active"
+onclick="changeTF('1')">M1</button>
+<button id="m5" class="normal"
+onclick="changeTF('5')">M5</button>
+</div>
+</div>
 </div>
 
-<p>Powered by SANJU AI</p>
+<div class="card">
+<strong>LIVE GOLD CHART</strong>
+<p class="small">TradingView market chart</p>
+<iframe id="chart" class="chart"
+src="https://s.tradingview.com/widgetembed/?frameElementId=tvchart&symbol=OANDA%3AXAUUSD&interval=1&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=07130f&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=RSI%40tv-basicstudies"
+allowtransparency="true" scrolling="no">
+</iframe>
+</div>
+
+<div class="card">
+<strong>TECHNICAL ANALYSIS</strong>
+<div class="row">
+<span>RSI (14)</span>
+<span>Chart Indicator</span>
+</div>
+<div class="row">
+<span>EMA 20 / 50</span>
+<span>Chart Analysis</span>
+</div>
+<div class="row">
+<span>Trend</span>
+<span>Awaiting analysis</span>
+</div>
+</div>
+
+<div class="card">
+<h3>📊 SIGNAL DASHBOARD</h3>
+<p class="small">
+Automated signal engine is not connected yet.
+</p>
+<div class="row">
+<span>BUY / SELL</span>
+<strong>WAIT</strong>
+</div>
+<div class="row">
+<span>Entry</span><span>--</span>
+</div>
+<div class="row">
+<span>Stop Loss</span><span>--</span>
+</div>
+<div class="row">
+<span>Take Profit</span><span>--</span>
+</div>
+</div>
+
+<div class="card">
+<strong>RISK MANAGEMENT</strong>
+<p>Always use Stop Loss.</p>
+<p class="small">
+No automatic trades are executed.
+This dashboard is for analysis only.
+</p>
+</div>
+
+<footer>
+SANJU AI GOLD V2<br>
+Created for XAUUSD Traders
+</footer>
+
+<script>
+function changeTF(tf){
+ document.getElementById('chart').src=
+ 'https://s.tradingview.com/widgetembed/?frameElementId=tvchart&symbol=OANDA%3AXAUUSD&interval='+tf+
+ '&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=07130f&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=RSI%40tv-basicstudies';
+ document.getElementById('m1').className=
+ tf==='1'?'active':'normal';
+ document.getElementById('m5').className=
+ tf==='5'?'active':'normal';
+}
+</script>
 </body>
 </html>
